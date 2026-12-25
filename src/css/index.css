@@ -1,0 +1,100 @@
+html, body, canvas {
+  overflow: hidden;
+}
+html { height: 100% }
+body canvas {
+  image-rendering: pixelated;
+  border-radius: 10px;
+}
+body {
+  background-color: black;
+  margin: 0;
+  flex-wrap: nowrap;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+div.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+div.footer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+button.run {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: #df7126;
+  color: #000;
+  margin-top: 10px;
+  height: 30px;
+  font-family: 'Ubuntu Mono', monospace;
+  width: 160px;
+}
+div.links, div.pages {
+  padding-top: 23px;
+}
+div.pages {
+  margin-right: 30px;
+}
+a {
+  font-family: 'Ubuntu Mono', monospace;
+  text-decoration: none;
+  color: #df7126;
+  margin-left: 13px;
+  cursor: pointer;
+}
+a.linkedin {
+  margin-left: 20px;
+}
+.title {
+  font-family: 'Ubuntu Mono', monospace;
+  color: #ccc;
+}
+div.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+div.stage canvas {
+  display: block;
+}
+button.sound {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  color: #df7126;
+  cursor: pointer;
+  line-height: 0;
+}
+button.sound:hover { background: rgba(0, 0, 0, .65) }
+button.sound .cross { display: none }
+button.sound.off .cross { display: inline }
+button.sound.off .waves { display: none }
+a.project-link {
+  position: absolute;
+  display: block;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+  /* invisible: the visible text is drawn on the canvas */
+  color: transparent;
+}
+div.pages a.active {
+  color: #cca;
+  text-decoration: underline;
+}
