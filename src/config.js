@@ -34,15 +34,16 @@ export const Msgs = {
     'Duration : 13 months'
   ],
   p2: [
-    'Enterprise healthcare software for hospital medication workflows,',
-    'part of the Pyxis ecosystem of BD, a global medical technology',
-    'company. What I did: Developed frontend functionality of a web',
-    'app used by nurses to manage medication queuing and waste',
-    'documentation; Contributed to the timely release of the app',
+    'Enterprise healthcare platform for a global medical technology',
+    'company: a web app that helps nurses give medications on time.',
+    'What I did: Developed React components, styling and features;',
+    'Investigated features and fixed bugs; Worked on CI/CD and docs;',
+    'Analyzed requirements with the BA and stakeholders',
     '',
-    'Link     : BD Pyxis ↗',
-    'Stack    : React/TypeScript/Jest',
+    'Stack    : React/TypeScript/TanStack Query/Material UI/',
+    '           react-i18next/react-hook-form/Vitest',
     'Position : Intermediate Frontend Engineer',
+    'Team     : 12 people',
     'Duration : 5 months'
   ],
   p3: [
@@ -106,7 +107,6 @@ export default Config = {
   // public pages of the projects: id -> url. A project shows a link if its text has a 'Link' line.
   projectLinks: {
     p1: 'https://www.logitech.com/en-us/software/logi-options-plus.html',
-    p2: 'https://www.bd.com/en-us/products-and-solutions/products/product-brands/pyxis',
     p3: 'https://www.uhc.com',
     p4: 'https://www.procore.com/en-gb',
     p5: 'https://www.connectwise.com/platform/psa',

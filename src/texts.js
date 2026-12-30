@@ -14,7 +14,7 @@ export function Texts() {
     texts: [
       ['hi', '[ About ]', 0, 900, 350],
       ['p1', '[ Logi Options+ - Logitech devices configuration app ]', 120, 1750, w],
-      ['p2', '[ BD Pyxis Med Link Queue & Waste - hospital app ]', 900, 2500, w],
+      ['p2', '[ Enterprise healthcare platform - under NDA ]', 900, 2500, w],
       ['p3', '[ UnitedHealthcare - healthcare services UI ]', 1750, 3520, w],
       ['p4', '[ Procore Documents & Specs - construction platform ]', 2565, 4105, w],
       ['p5', '[ ConnectWise BM Ticketing - IT service software ]', 3355, 4855, w],
@@ -46,8 +46,10 @@ export function draw(t) {
     if (offs >= line[2] && offs <= line[3]) {
       text(line[1], line[4] + line[2] - offs, 160, font, col)
       text(msg(line[0]), line[4] + line[2] - offs, 250, font, col, (s, x, y, idx) => {
-        const len = msg(line[0]).length
-        text(s, x, y, font, s.startsWith(LINK_PREFIX) ? Config.linkColor : (i && len - idx < 4) ? ftCol : (!i && idx > len - 3 ? ftCol : Config.frontColor))
+        const lines = msg(line[0])
+        const stack = lines.findIndex(l => l.startsWith('Stack'))
+        const isFooter = i ? stack >= 0 && idx >= stack : idx > lines.length - 3
+        text(s, x, y, font, s.startsWith(LINK_PREFIX) ? Config.linkColor : isFooter ? ftCol : Config.frontColor)
       })
     }
   }

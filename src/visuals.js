@@ -15,8 +15,11 @@ const DIM = '#7c8aa5'
 
 const VISUALS = {
   p1: actionPicker,
+  p2: (x, w) => flow(x, w, 'Delivery process', ['Requirements', 'UI|development', 'Testing', 'Release']),
   p4: coverage,
-  p5: ticketing,
+  p5: (x, w) => flow(x, w, 'My work in BM Ticketing',
+    ['Requirements|analysis', 'Feature|research', 'React|components', 'PDF|documents'],
+    'Team: 17 people, about 200 across all teams'),
   p6: accessibility
 }
 
@@ -51,13 +54,11 @@ function actionPicker(x) {
   ctx.imageSmoothingEnabled = false
 }
 
-// the work in the BM Ticketing team: boxes connected with arrows.
-// '|' splits the label of a box into two lines
-function ticketing(x, w) {
-  const steps = ['Requirements|analysis', 'Feature|research', 'React|components', 'PDF|documents']
+// boxes connected with arrows. '|' splits the label of a box into two lines
+function flow(x, w, title, steps, footer = '') {
   const gap = 20
   const bw = (w - 40 - gap * (steps.length - 1)) / steps.length
-  label('My work in BM Ticketing', x + 20, Y + 30, DIM)
+  label(title, x + 20, Y + 30, DIM)
   steps.forEach((step, i) => {
     const bx = x + 20 + i * (bw + gap)
     rect(bx, Y + 48, bw, 90, BOX)
@@ -65,7 +66,7 @@ function ticketing(x, w) {
     step.split('|').forEach((s, row) => label(s, bx + bw / 2, Y + 91 + row * 22, Config.frontColor, SMALL_FONT, 'center'))
     i && label('\u2192', bx - gap / 2, Y + 101, Config.linkColor, FONT, 'center')
   })
-  label('Team: 17 people, about 200 across all teams', x + 20, Y + 172)
+  label(footer, x + 20, Y + 172)
 }
 
 function coverage(x, w) {
