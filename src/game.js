@@ -13,9 +13,8 @@ export function Game() {
   const g = {
     pause: false,
     animateFn: null,
-    listeners: Array(4),
+    listeners: Array(3),
 
-    srcLink: el(Config.srcQuery),
     linkedinLink: el(Config.linkedinQuery),
     soundBtn: el(Config.soundQuery),
     contentEl: el(Config.contentQuery),
@@ -45,10 +44,6 @@ export function play(g, p = true) {
   p && animate(g)
 }
 
-function onSrc() {
-  window.open(Config.src, '_blank').focus()
-}
-
 function onLinkedin() {
   window.open(Config.linkedin, '_blank').focus()
 }
@@ -65,16 +60,15 @@ function onPreload(g) {
   clear()
   text(Msgs.assetsLoaded, Config.width / 2 - 105, Config.height / 2)
   g.listeners[0] = [window, 'resize', resize]
-  g.listeners[1] = [g.srcLink, 'click', onSrc]
-  g.listeners[2] = [g.linkedinLink, 'click', onLinkedin]
-  g.listeners[3] = [g.soundBtn, 'click', onSound.bind(null, g)]
+  g.listeners[1] = [g.linkedinLink, 'click', onLinkedin]
+  g.listeners[2] = [g.soundBtn, 'click', onSound.bind(null, g)]
   ons(g.listeners)
   onPlay(g)
 }
 
 function onPlay(g) {
   createObjs()
-  show([g.soundBtn, g.srcLink, g.linkedinLink, g.canvas, g.pages])
+  show([g.soundBtn, g.linkedinLink, g.canvas, g.pages])
   startMusic()
   play(g)
 }

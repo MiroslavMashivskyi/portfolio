@@ -102,7 +102,6 @@ export const Msgs = {
 export default Config = {
   // html & css & ids
   ver: 'v0.1',
-  src: '',
   linkedin: 'https://www.linkedin.com/in/myroslav-mashivskyi',
   // public pages of the projects: id -> url. A project shows a link if its text has a 'Link' line.
   projectLinks: {
@@ -114,7 +113,6 @@ export default Config = {
   },
   canvasQuery: '#canvas',
   meId: 'me',
-  srcQuery: 'a.src',
   linkedinQuery: 'a.linkedin',
   soundQuery: '.sound',
   stageQuery: 'div.stage',
