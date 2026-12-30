@@ -4,6 +4,7 @@ import { Level, draw as drawLevel, update as updateLevel } from './level'
 import { Me, draw as drawMe, update as updateMe } from './me'
 import { Texts, draw as drawTexts, update as updateTexts } from './texts'
 import { Fps, draw as drawFps } from './fps'
+import { draw as drawVisuals } from './visuals'
 import { el, ons, text, fn, loadText, addObj, resize, show, clear } from './utils'
 import { Sounds, play as playSound } from './sounds'
 import { preload } from './assets'
@@ -99,9 +100,11 @@ function createObjs() {
 
   // Static items. Order is important!
   Shared.objs = []
+  const texts = Texts()
   addObj({ draw: drawLevel,  update: updateLevel, o: Level() })
+  addObj({ draw: drawVisuals, update: fn,         o: { texts: texts.texts } })  // before 'me': the fox walks in front
   addObj({ draw: drawMe,     update: updateMe,    o: Me(), id: Config.meId })
-  addObj({ draw: drawTexts,  update: updateTexts, o: Texts() })
+  addObj({ draw: drawTexts,  update: updateTexts, o: texts })
   addObj({ draw: drawFps,    update: fn,          o: Fps() })
 }
 

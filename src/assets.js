@@ -18,6 +18,8 @@ import IdleRightPath from '../img/idle-right-6.png'
 import IdleLeftPath from '../img/idle-left-6.png'
 import WalkLeftPath from '../img/walk-left-8.png'
 import WalkRightPath from '../img/walk-right-8.png'
+// projects
+import ActionPickerPath from '../img/p1-action-picker.png'
 // sounds
 import SoundForest from '../sound/forest.mp3'
 
@@ -39,6 +41,7 @@ export const ASSET_NAMES = {
   'IdleLeftPath': IdleLeftPath,
   'WalkLeftPath': WalkLeftPath,
   'WalkRightPath': WalkRightPath,
+  'ActionPickerPath': ActionPickerPath,
   'SoundForest': SoundForest
 }
 
