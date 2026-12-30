@@ -19,6 +19,7 @@ A portfolio built as a side-scroller on Canvas 2D (plain JS + webpack).
       me.js       character and controls (A/D, touch)
       texts.js    project texts, navigation
       visuals.js  project diagrams and mockups drawn on the canvas
+      case.js     the STAR case tooltip
       sprite.js, frames.js   sprites and animation
       sounds.js, fps.js, utils.js, shared.js
       css/index.css

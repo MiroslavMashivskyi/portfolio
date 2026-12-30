@@ -2,6 +2,7 @@ import Config from './config'
 import Shared from './shared'
 import { text, msg, on, el, fire, show, hide } from './utils'
 import { Sprite, draw as drawSprite } from './sprite'
+import { Case, update as updateCase } from './case'
 
 const VIEW_OFFS = 765
 const LINK_PREFIX = 'Link'  // a line of the project text that starts with it is a link
@@ -25,6 +26,7 @@ export function Texts() {
     ],
     photo: Sprite(...Config.photo),
     linkEls: createLinkEls(),
+    starCase: Case(),
     menuEls: Array.from(el(Config.linksDiv).querySelectorAll('a')),
     curMenu: null
   }
@@ -68,6 +70,7 @@ export function update(t) {
   t.photo.x = 65 - Shared.offsX
   t.photo.y = 238
   updateLinks(t)
+  updateCaseButton(t)
   updateMenu(t)
 }
 
@@ -105,6 +108,16 @@ function updateLinks(t) {
     a.style.width = `${width}px`
     show(a)
   }
+}
+
+// The button of the STAR case follows the end of the HireVue "Link" line
+function updateCaseButton(t) {
+  const line = t.texts.find(l => l[0] === 'p6')
+  const lines = msg('p6')
+  const idx = lines.findIndex(s => s.startsWith(LINK_PREFIX))
+  Shared.ctx.font = Config.textFont
+  const x = line[4] + line[2] - Shared.offsX + Shared.ctx.measureText(lines[idx]).width + 24
+  updateCase(t.starCase, x, TEXT_Y + idx * LINE_H - 19, Config.width)
 }
 
 // Highlights the menu item of the section the user is looking at. A section becomes
